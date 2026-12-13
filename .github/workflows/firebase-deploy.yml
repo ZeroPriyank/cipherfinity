@@ -1,0 +1,24 @@
+name: Deploy Cipherfinity to Firebase
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip site bundle
+        run: |
+          mkdir -p dist
+          unzip -o cipherfinity-netlify.zip -d dist
+          rm -f dist/_headers
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: cipherfinity
+          
